@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Вход</title>
+</head>
+<body>
+
+<h2>Вход в платформата</h2>
+
+<input id="email" placeholder="email">
+<button onclick="login()">Вход</button>
+
+<script>
+function login() {
+  const email = document.getElementById("email").value;
+
+  if (!email) {
+    alert("Въведи email");
+    return;
+  }
+
+  // 🟢 ГРИВНА (достъп)
+  localStorage.setItem("logged", "true");
+  localStorage.setItem("email", email);
+
+  // 👉 тук даваш право за играта
+  localStorage.setItem("access_game", "true");
+
+  window.location.href = "game.html";
+}
+</script>
+
+</body>
+</html>
